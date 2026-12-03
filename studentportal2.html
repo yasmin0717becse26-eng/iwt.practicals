@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chitkara University Accessible Student Portal</title>
+
+    <style>
+
+        /* BASIC PAGE DESIGN */
+
+        body {
+            background-color: lavender;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #30234A;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ACCESSIBILITY TOOLBAR */
+
+        .accessibility-toolbar {
+            background-color: #E6D5F5;
+            padding: 15px;
+            border: 2px solid #483D70;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .accessibility-toolbar button {
+            margin: 5px;
+        }
+
+        /* LARGER TEXT OPTION */
+
+        body.large-text {
+            font-size: 20px;
+        }
+
+        body.large-text input,
+        body.large-text select,
+        body.large-text textarea,
+        body.large-text button {
+            font-size: 18px;
+        }
+
+        /* HIGH CONTRAST OPTION */
+
+        body.high-contrast {
+            background-color: black;
+            color: white;
+        }
+
+        body.high-contrast header,
+        body.high-contrast footer {
+            background-color: black;
+            color: white;
+            border: 2px solid yellow;
+        }
+
+        body.high-contrast nav,
+        body.high-contrast section,
+        body.high-contrast .accessibility-toolbar {
+            background-color: #222222;
+            color: white;
+            border: 2px solid yellow;
+        }
+
+        body.high-contrast h2,
+        body.high-contrast h3,
+        body.high-contrast label,
+        body.high-contrast legend,
+        body.high-contrast strong {
+            color: yellow;
+        }
+
+        body.high-contrast a {
+            color: #FFFF00;
+        }
+
+        body.high-contrast button {
+            background-color: yellow;
+            color: black;
+            border: 2px solid white;
+        }
+
+        body.high-contrast th {
+            background-color: #333333;
+            color: yellow;
+        }
+
+        body.high-contrast td {
+            color: white;
+        }
+
+        body.high-contrast input,
+        body.high-contrast select,
+        body.high-contrast textarea {
+            background-color: white;
+            color: black;
+        }
+
+        /* SKIP NAVIGATION */
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background-color: purple;
+            color: white;
+            padding: 12px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        /* KEYBOARD FOCUS INDICATOR */
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 4px solid #FF4500;
+            outline-offset: 4px;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #483D70;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* OFFICIAL UNIVERSITY BANNER */
+
+        .university-banner {
+            width: 100%;
+            max-width: 900px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 3px solid white;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background-color: #D8BFD8;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #4B0082;
+            text-decoration: none;
+            padding: 10px;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 5px;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            background-color: purple;
+            color: white;
+        }
+
+        /* CONTENT SECTIONS */
+
+        h2 {
+            color: darkslateblue;
+        }
+
+        section {
+            background-color: #F8F0FF;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        /* BUTTONS */
+
+        button {
+            background-color: plum;
+            color: black;
+            padding: 10px 15px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: purple;
+            color: white;
+        }
+
+        /* FORM CONTROLS */
+
+        input, select, textarea {
+            padding: 10px;
+            margin-top: 5px;
+            font-family: Arial, sans-serif;
+            max-width: 100%;
+            border: 1px solid #483D70;
+            border-radius: 4px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        fieldset {
+            border: 2px solid purple;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: darkslateblue;
+        }
+
+        .form-instructions {
+            background-color: #EEE3F8;
+            padding: 10px;
+            border-left: 4px solid purple;
+        }
+
+        /* TABLES */
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        caption {
+            font-weight: bold;
+            padding: 10px;
+            color: darkslateblue;
+        }
+
+        th {
+            background-color: #9370DB;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid purple;
+            padding: 12px;
+            text-align: center;
+        }
+
+        /* PAGE NAVIGATION */
+
+        .page {
+            display: none;
+        }
+
+        .page:target {
+            display: block;
+        }
+
+        body:not(:has(.page:target)) #home {
+            display: block;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #483D70;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            body {
+                margin: 10px;
+            }
+
+            nav a {
+                padding: 8px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 7px;
+            }
+
+            .university-banner {
+                height: 150px;
+            }
+
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- SKIP TO MAIN CONTENT -->
+
+<a href="#main" class="skip-link">
+    Skip to Main Content
+</a>
+
+
+<!-- ACCESSIBILITY TOOLBAR -->
+
+<aside class="accessibility-toolbar"
+       aria-label="Accessibility Settings">
+
+    <h2>Accessibility Settings</h2>
+
+    <p>
+        Use these options to make the webpage easier to read.
+    </p>
+
+    <button type="button"
+            onclick="document.body.classList.toggle('large-text')"
+            aria-label="Toggle larger text">
+
+        A+ Larger Text
+
+    </button>
+
+    <button type="button"
+            onclick="document.body.classList.toggle('high-contrast')"
+            aria-label="Toggle high contrast mode">
+
+        High Contrast
+
+    </button>
+
+    <button type="button"
+            onclick="document.body.classList.remove('large-text','high-contrast')">
+
+        Reset Settings
+
+    </button>
+
+</aside>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>✦ CHITKARA UNIVERSITY ✦</h1>
+
+    <h2 style="color:white;">
+        STUDENT PORTAL
+    </h2>
+
+    <h3>Welcome to Your Academic Dashboard</h3>
+
+    <img
+        src="chitkara-banner.jpg"
+        alt="Photograph of Chitkara University campus"
+        class="university-banner">
+
+</header>
+
+
+<!-- NAVIGATION MENU -->
+
+<nav aria-label="Main Navigation">
+
+    <a href="#home">Home</a>
+
+    <a href="#profile">My Profile</a>
+
+    <a href="#academics">Academics</a>
+
+    <a href="#timetable">Timetable</a>
+
+    <a href="#results">Results</a>
+
+    <a href="#notices">Notice Board</a>
+
+    <a href="#feedback">Feedback</a>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<main id="main" tabindex="-1">
+
+
+<!-- HOME PAGE -->
+
+<article class="page" id="home">
+
+    <section aria-labelledby="home-heading">
+
+        <h2 id="home-heading">
+            🏠 Welcome to Student Portal
+        </h2>
+
+        <p>
+            Welcome to the Chitkara University Student Portal.
+            This portal provides students with easy access to
+            academic information, personal details, timetables,
+            examination results and important announcements.
+        </p>
+
+        <h3>Student Dashboard</h3>
+
+        <ul>
+            <li>View your personal profile.</li>
+            <li>Check academic information.</li>
+            <li>View your class timetable.</li>
+            <li>Check examination results.</li>
+            <li>Read important college announcements.</li>
+            <li>Submit feedback and suggestions.</li>
+        </ul>
+
+        <p>
+            Select any option from the navigation menu to continue.
+        </p>
+
+    </section>
+
+</article>
+
+
+<!-- PROFILE PAGE -->
+
+<article class="page" id="profile">
+
+    <section aria-labelledby="profile-heading">
+
+        <h2 id="profile-heading">👤 My Profile</h2>
+
+        <p><strong>Student Name:</strong> Yasmin Randhawa</p>
+
+        <p><strong>Course:</strong> B.Tech Computer Science Engineering</p>
+
+        <p><strong>Semester:</strong> First Semester</p>
+
+        <p><strong>University:</strong> Chitkara University</p>
+
+        <p><strong>Department:</strong> Computer Science</p>
+
+        <button
+            type="button"
+            onclick="alert('Profile viewed successfully!')"
+            aria-label="View student profile">
+
+            View Profile
+
+        </button>
+
+    </section>
+
+</article>
+
+
+<!-- ACADEMICS PAGE -->
+
+<article class="page" id="academics">
+
+    <section aria-labelledby="academics-heading">
+
+        <h2 id="academics-heading">📚 Academic Section</h2>
+
+        <table>
+
+            <caption>
+                First Semester Academic Subjects
+            </caption>
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Course Code</th>
+                    <th scope="col">Semester</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Programming in C</td>
+                    <td>CS101</td>
+                    <td>1st</td>
+                </tr>
+
+                <tr>
+                    <td>Mathematics</td>
+                    <td>MA101</td>
+                    <td>1st</td>
+                </tr>
+
+                <tr>
+                    <td>Internet and Web Technology</td>
+                    <td>CS102</td>
+                    <td>1st</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <a href="#timetable">
+            <button type="button">View Timetable</button>
+        </a>
+
+        <a href="#results">
+            <button type="button">View Results</button>
+        </a>
+
+    </section>
+
+</article>
+
+
+<!-- TIMETABLE PAGE -->
+
+<article class="page" id="timetable">
+
+    <section aria-labelledby="timetable-heading">
+
+        <h2 id="timetable-heading">📅 Student Timetable</h2>
+
+        <table>
+
+            <caption>Weekly Class Timetable</caption>
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Day</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Time</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="row">Monday</th>
+                    <td>Programming in C</td>
+                    <td>4:00 PM</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Tuesday</th>
+                    <td>Mathematics</td>
+                    <td>4:00 PM</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Wednesday</th>
+                    <td>Internet and Web Technology</td>
+                    <td>4:00 PM</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</article>
+
+
+<!-- RESULTS PAGE -->
+
+<article class="page" id="results">
+
+    <section aria-labelledby="results-heading">
+
+        <h2 id="results-heading">🏆 Student Results</h2>
+
+        <table>
+
+            <caption>Student Academic Results</caption>
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Marks</th>
+                    <th scope="col">Result</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="row">Programming in C</th>
+                    <td>85</td>
+                    <td>Pass</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Mathematics</th>
+                    <td>90</td>
+                    <td>Pass</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Internet and Web Technology</th>
+                    <td>88</td>
+                    <td>Pass</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</article>
+
+
+<!-- NOTICE BOARD PAGE -->
+
+<article class="page" id="notices">
+
+    <section aria-labelledby="notices-heading">
+
+        <h2 id="notices-heading">📢 Notice Board</h2>
+
+        <ul>
+
+            <li>Students must attend all scheduled lectures.</li>
+
+            <li>Submit practical files before the deadline.</li>
+
+            <li>Check the university portal regularly for updates.</li>
+
+            <li>Maintain discipline inside the campus.</li>
+
+            <li>Participate in university activities and events.</li>
+
+        </ul>
+
+    </section>
+
+</article>
+
+
+<!-- FEEDBACK PAGE -->
+
+<article class="page" id="feedback">
+
+    <section aria-labelledby="feedback-heading">
+
+        <h2 id="feedback-heading">✉ Student Feedback Form</h2>
+
+        <p id="form-instructions" class="form-instructions">
+
+            Please complete all required fields.
+            Fields marked with an asterisk (*) are compulsory.
+            You can use the Tab key to move between form controls.
+
+        </p>
+
+        <form id="feedback-form"
+              aria-describedby="form-instructions">
+
+            <!-- STUDENT NAME -->
+
+            <p>
+
+                <label for="student-name">
+                    Student Name: *
+                </label>
+
+                <br>
+
+                <input
+                    type="text"
+                    id="student-name"
+                    name="student-name"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    aria-required="true"
+                    required>
+
+            </p>
+
+
+            <!-- EMAIL ADDRESS -->
+
+            <p>
+
+                <label for="email">
+                    Email Address: *
+                </label>
+
+                <br>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    aria-required="true"
+                    required>
+
+            </p>
+
+
+            <!-- DEPARTMENT -->
+
+            <p>
+
+                <label for="department">
+                    Select Your Department: *
+                </label>
+
+                <br>
+
+                <select
+                    id="department"
+                    name="department"
+                    required
+                    aria-required="true">
+
+                    <option value="">Choose Department</option>
+
+                    <option value="computer-science">
+                        Computer Science
+                    </option>
+
+                    <option value="mechanical">
+                        Mechanical Engineering
+                    </option>
+
+                    <option value="electrical">
+                        Electrical Engineering
+                    </option>
+
+                    <option value="civil">
+                        Civil Engineering
+                    </option>
+
+                </select>
+
+            </p>
+
+
+            <!-- COLLEGE EXPERIENCE -->
+
+            <fieldset>
+
+                <legend>
+                    How is your college experience? *
+                </legend>
+
+                <p>
+
+                    <input
+                        type="radio"
+                        id="excellent"
+                        name="experience"
+                        value="excellent"
+                        required>
+
+                    <label for="excellent">
+                        Excellent
+                    </label>
+
+                </p>
+
+                <p>
+
+                    <input
+                        type="radio"
+                        id="good"
+                        name="experience"
+                        value="good">
+
+                    <label for="good">
+                        Good
+                    </label>
+
+                </p>
+
+                <p>
+
+                    <input
+                        type="radio"
+                        id="average"
+                        name="experience"
+                        value="average">
+
+                    <label for="average">
+                        Average
+                    </label>
+
+                </p>
+
+            </fieldset>
+
+
+            <!-- FEEDBACK MESSAGE -->
+
+            <p>
+
+                <label for="feedback-message">
+                    Write Your Feedback: *
+                </label>
+
+                <br>
+
+                <textarea
+                    id="feedback-message"
+                    name="feedback-message"
+                    rows="5"
+                    cols="40"
+                    placeholder="Enter your suggestions here"
+                    required
+                    aria-required="true"></textarea>
+
+            </p>
+
+
+            <br>
+
+            <button type="submit">
+                Submit Feedback
+            </button>
+
+            <button type="reset">
+                Clear Form
+            </button>
+
+        </form>
+
+
+        <!-- SCREEN READER ANNOUNCEMENT -->
+
+        <p id="form-status"
+           role="status"
+           aria-live="polite"
+           aria-atomic="true">
+        </p>
+
+    </section>
+
+</article>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>Thank You for Visiting!</h3>
+
+    <p>Your feedback and suggestions are valuable to us.</p>
+
+    <p>© 2026 Chitkara University Student Portal</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT FOR FEEDBACK FORM -->
+
+<script>
+
+    const feedbackForm = document.getElementById("feedback-form");
+
+    const formStatus = document.getElementById("form-status");
+
+    feedbackForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (feedbackForm.checkValidity()) {
+
+            formStatus.textContent =
+                "Thank you! Your feedback has been submitted successfully.";
+
+            feedbackForm.reset();
+
+        }
+
+    });
+
+    feedbackForm.addEventListener("reset", function() {
+
+        formStatus.textContent = "The feedback form has been cleared.";
+
+    });
+
+</script>
+
+</body>
+</html>

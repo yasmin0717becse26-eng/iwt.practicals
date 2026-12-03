@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Computer Science & Engineering - Turing Block | Chitkara University</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background-color: #f7fafc;
+        }
+
+        /* Header styling using <header> semantic element */
+        header {
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Navigation styling using <nav> semantic element */
+        nav {
+            background-color: #1e293b;
+            padding: 14px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #f87171;
+        }
+
+        /* Main structure wrapper */
+        .page-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1250px;
+            margin: 25px auto;
+            padding: 0 15px;
+            gap: 25px;
+        }
+
+        /* Main content styling */
+        main {
+            flex: 3;
+            min-width: 320px;
+        }
+
+        /* Sidebar styling using <aside> semantic element */
+        aside {
+            flex: 1;
+            min-width: 290px;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #b91c1c;
+            height: fit-content;
+        }
+
+        /* Section styling using <section> semantic element */
+        section {
+            background: #ffffff;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        section h2 {
+            color: #b91c1c;
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        /* Article styling using <article> semantic element */
+        article {
+            margin-bottom: 20px;
+            padding: 18px;
+            background-color: #f8fafc;
+            border-left: 4px solid #1e293b;
+            border-radius: 4px;
+        }
+
+        article h3 {
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        article .meta {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .image-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer styling using <footer> semantic element */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: #f87171;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Semantic Tag 1: <header> -->
+    <header>
+        <h1>Department of Computer Science & Engineering</h1>
+        <p>Chitkara University Institute of Engineering & Technology (CUIET)</p>
+    </header>
+
+    <!-- Semantic Tag 2: <nav> -->
+    <nav>
+        <a href="#about">About Turing Block</a>
+        <a href="#vision">Vision & Mission</a>
+        <a href="#programs">Academic Programs</a>
+        <a href="#labs">Specialized Labs</a>
+        <a href="#news">Articles & Updates</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- Main Content Region -->
+        <main>
+            <!-- Semantic Tag 3: <section> -->
+            <section id="about">
+                <h2>About the Turing Block</h2>
+                <p>
+                    Named in honor of <strong>Alan Turing</strong>—the pioneer of modern computing and artificial intelligence—the 
+                    <strong>Turing Block</strong> serves as the central administrative and academic backbone for the Department 
+                    of Computer Science & Engineering at Chitkara University. 
+                </p>
+                <p style="margin-top: 10px;">
+                    Housing state-of-the-art computing infrastructure, collaborative innovation centers, research laboratories, 
+                    and modern lecture halls, the block nurtures thousands of engineering aspirants driving technology forward.
+                </p>
+
+                <div class="image-box">
+                    <figure>
+                        <Image src="image_agent_tag_17489784236479613796" alt="Turing Block at Chitkara University Campus" caption="Turing Block - Home of Computer Science Engineering" />
+                    </figure>
+                </div>
+            </section>
+
+            <section id="vision">
+                <h2>Departmental Vision & Mission</h2>
+                <h3>Our Vision</h3>
+                <p>To be recognized globally as a center of excellence in computer science education, innovation, and research, producing ethical and technically skilled leaders.</p>
+                
+                <h3 style="margin-top: 15px;">Our Mission</h3>
+                <ul>
+                    <li>Provide rigorous industry-oriented academic curricula in software engineering, AI, and computing systems.</li>
+                    <li>Promote interdisciplinary research and hands-on project-based learning.</li>
+                    <li>Foster collaborative partnerships with leading global tech organizations.</li>
+                </ul>
+            </section>
+
+            <section id="programs">
+                <h2>Academic Programs Offered</h2>
+                <p>The department offers undergraduate, postgraduate, and doctoral tracks designed alongside industry leaders:</p>
+                <br>
+                <ul>
+                    <li><strong>Bachelor of Engineering (B.E.)</strong> - Computer Science & Engineering</li>
+                    <li><strong>B.E. CSE Specialization</strong> - Artificial Intelligence & Machine Learning</li>
+                    <li><strong>B.E. CSE Specialization</strong> - Cyber Security & Digital Forensics</li>
+                    <li><strong>B.E. CSE Specialization</strong> - Cloud Computing & DevOps</li>
+                    <li><strong>Master of Engineering (M.E.)</strong> - Computer Science & Engineering</li>
+                    <li><strong>Doctor of Philosophy (Ph.D.)</strong> - Computer Science & Emerging Technologies</li>
+                </ul>
+            </section>
+
+            <section id="labs">
+                <h2>Research Centers & Infrastructure</h2>
+                <p>Turing Block houses several industry-backed centers of excellence to ensure practical learning:</p>
+                <br>
+                <ul>
+                    <li><strong>Apple iOS Learning Center:</strong> Custom lab dedicated to Swift and native iOS app development.</li>
+                    <li><strong>NVIDIA AI & Deep Learning Lab:</strong> GPU-powered computing cluster for high-performance ML workflows.</li>
+                    <li><strong>ChAISE (Chitkara Artificial Intelligence Student Ecosystem):</strong> Student-led artificial intelligence research cell.</li>
+                    <li><strong>Cybersecurity Operations Lab:</strong> Specialized environment for ethical hacking and network security simulations.</li>
+                </ul>
+            </section>
+
+            <section id="news">
+                <h2>Latest News & Student Publications</h2>
+
+                <!-- Semantic Tag 4: <article> -->
+                <article>
+                    <h3>Chitkara Hackathon 2026 Concludes at Turing Block</h3>

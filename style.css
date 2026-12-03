@@ -1,0 +1,60 @@
+
+/* External CSS */
+
+/* Universal selector */
+* {
+    transition: 0.3s;
+}
+
+/* Element selector */
+h1 {
+    text-shadow: 2px 2px 4px #d9a8bf;
+}
+
+/* Class selector */
+.section {
+    width: 96%;
+    border-radius: 0.75rem;
+}
+
+/* ID selector */
+#main {
+    letter-spacing: 0.05em;
+}
+
+/* Hover effect on headings */
+h1:hover {
+    color: #c05c91;
+}
+
+h2:hover {
+    color: #d05b91;
+}
+
+/* Hover effect on paragraphs */
+p:hover {
+    color: #985477;
+}
+
+/* Hover effect on list items */
+li:hover {
+    color: #a34278;
+    background-color: #fce4ec;
+    padding: 5px;
+}
+
+/* Hover effect on sections */
+div:hover {
+    border-color: #c58aaa;
+    box-shadow: 3px 3px 10px #dfbfd0;
+}
+
+/* Horizontal line */
+hr {
+    border: 1px solid #e5b7cd;
+}
+
+/* Bold text */
+b {
+    color: #965b7d;
+}
