@@ -1,0 +1,54 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5fa;
+    color: #333;
+    margin: 0;
+}
+
+header {
+    background-color: #315b7d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.profile {
+    background-color: white;
+    width: 70%;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #cbd9e5;
+    line-height: 1.6;
+}
+
+h2 {
+    color: teal;
+}
+
+#name {
+    color: #315b7d;
+    text-align: center;
+}
+
+.course {
+    color: #397b68;
+    font-weight: bold;
+}
+
+h3 {
+    color: #555;
+}
+
+.profile h3 {
+    color: #315b7d;
+}
+
+a[target="_blank"] {
+    color: #397b68;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
