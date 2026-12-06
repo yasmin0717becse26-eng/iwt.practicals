@@ -1,0 +1,83 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #fff8f0;
+}
+
+header {
+    background-color: #e76f51;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.heading {
+    text-align: center;
+    color: #264653;
+    margin: 30px 0;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+.card {
+    background-color: white;
+    width: 230px;
+    padding: 20px;
+    border: 2px solid #f4c7a1;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.food-icon {
+    font-size: 45px;
+}
+
+.card h3 {
+    color: #264653;
+}
+
+.card p {
+    color: #666666;
+    line-height: 1.5;
+}
+
+.card h4 {
+    color: #e76f51;
+    font-size: 20px;
+}
+
+footer {
+    background-color: #264653;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
